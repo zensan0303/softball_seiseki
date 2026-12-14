@@ -5,6 +5,17 @@ import '../styles/Calendar.css'
 import MatchDetail from './MatchDetail'
 import MatchModal from './MatchModal'
 
+const getErrorDetails = (error: unknown) => {
+  if (typeof error !== 'object' || error === null) {
+    return { code: undefined as string | undefined, message: String(error) }
+  }
+  const record = error as Record<string, unknown>
+  return {
+    code: typeof record.code === 'string' ? record.code : undefined,
+    message: typeof record.message === 'string' ? record.message : undefined,
+  }
+}
+
 interface CalendarProps {
   globalMembers: Member[]
   onAddMember: (name: string) => void
@@ -97,9 +108,10 @@ export default function Calendar({ globalMembers, onAddMember, onRemoveMember, o
     try {
       await deleteMember(memberId)
       onRemoveMember(memberId)
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Failed to delete member:', error)
-      alert(`選手の削除に失敗しました。\nエラー: ${error?.code ?? error?.message ?? '不明'}`)
+      const details = getErrorDetails(error)
+      alert(`選手の削除に失敗しました。\nエラー: ${details.code ?? details.message ?? '不明'}`)
     }
   }
 
@@ -109,9 +121,10 @@ export default function Calendar({ globalMembers, onAddMember, onRemoveMember, o
       if (success) {
         await saveMember(member)
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Failed to update member:', error)
-      alert(`選手情報の更新に失敗しました。\nエラー: ${error?.code ?? error?.message ?? '不明'}`)
+      const details = getErrorDetails(error)
+      alert(`選手情報の更新に失敗しました。\nエラー: ${details.code ?? details.message ?? '不明'}`)
     }
   }
 
@@ -119,9 +132,10 @@ export default function Calendar({ globalMembers, onAddMember, onRemoveMember, o
     try {
       await deleteMatch(matchId)
       setMatches(prev => prev.filter(m => m.id !== matchId))
-    } catch (error: any) {
-      console.error('[Delete] 試合削除エラー:', error?.code, error?.message)
-      alert(`試合の削除に失敗しました\nエラー: ${error?.code ?? error?.message ?? '不明'}`)
+    } catch (error: unknown) {
+      const details = getErrorDetails(error)
+      console.error('[Delete] 試合削除エラー:', details.code, details.message)
+      alert(`試合の削除に失敗しました\nエラー: ${details.code ?? details.message ?? '不明'}`)
     }
   }
 
@@ -632,9 +646,10 @@ export default function Calendar({ globalMembers, onAddMember, onRemoveMember, o
             // 保存中フラグをON（watchMatchesによる誤上書きを防ぐ）
             isSavingRef.current = true
             saveMatch(updatedMatch)
-              .catch((error: any) => {
+              .catch((error: unknown) => {
+                const details = getErrorDetails(error)
                 console.error('Failed to save updated match to Firebase:', error)
-                alert(`試合データの保存に失敗しました。\nエラー: ${error?.code ?? error?.message ?? '不明'}\n\n再度操作するか、ページをリロードしてください。`)
+                alert(`試合データの保存に失敗しました。\nエラー: ${details.code ?? details.message ?? '不明'}\n\n再度操作するか、ページをリロードしてください。`)
               })
               .finally(() => {
                 isSavingRef.current = false

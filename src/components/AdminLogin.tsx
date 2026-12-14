@@ -18,23 +18,26 @@ function AdminLogin({ onLogin }: AdminLoginProps) {
 
     try {
       await onLogin(email, password)
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('ログインエラー:', err)
       let errorMessage = 'ログインに失敗しました'
-      
+      const errorCode = typeof err === 'object' && err !== null && 'code' in err
+        ? String(err.code)
+        : ''
+
       // Firebaseエラーコードに応じたメッセージ
-      if (err.code === 'auth/invalid-email') {
+      if (errorCode === 'auth/invalid-email') {
         errorMessage = 'メールアドレスの形式が正しくありません'
-      } else if (err.code === 'auth/user-not-found') {
+      } else if (errorCode === 'auth/user-not-found') {
         errorMessage = 'ユーザーが見つかりません'
-      } else if (err.code === 'auth/wrong-password') {
+      } else if (errorCode === 'auth/wrong-password') {
         errorMessage = 'パスワードが正しくありません'
-      } else if (err.code === 'auth/invalid-credential') {
+      } else if (errorCode === 'auth/invalid-credential') {
         errorMessage = 'メールアドレスまたはパスワードが正しくありません'
-      } else if (err.code === 'auth/too-many-requests') {
+      } else if (errorCode === 'auth/too-many-requests') {
         errorMessage = 'ログイン試行回数が多すぎます。しばらく待ってから再試行してください'
       }
-      
+
       setError(errorMessage)
     } finally {
       setIsLoading(false)
