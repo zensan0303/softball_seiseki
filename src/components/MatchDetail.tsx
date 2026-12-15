@@ -137,7 +137,7 @@ export default function MatchDetail({
   }
 
   const playerOverallStats = Array.from(match.stats.entries())
-    .filter(([_, stats]) => stats && stats.innings) // statsとinningsが存在する場合のみ
+    .filter(([, stats]) => stats && stats.innings) // statsとinningsが存在する場合のみ
     .map(([playerId, stats]) => ({
       playerId,
       name: getPlayerName(playerId),
