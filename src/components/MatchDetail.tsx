@@ -165,7 +165,7 @@ export default function MatchDetail({
               </span>
             ) : (
               <span className="opponent-name">
-                {match.opponent}
+                <span className="opponent-name-text">{match.opponent}</span>
                 {isAdmin && (
                   <button className="opponent-edit-btn" onClick={handleOpponentEdit} title="対戦相手名を編集">✏️</button>
                 )}
