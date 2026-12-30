@@ -10,6 +10,7 @@
   justify-content: center;
   z-index: 1000;
   backdrop-filter: blur(6px);
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
 }
 
 .modal-content {
@@ -18,6 +19,8 @@
   padding: 40px;
   max-width: 700px;
   width: 90%;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
   border: 1px solid rgba(148, 163, 184, 0.2);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
   animation: slideUp 0.3s ease;
@@ -128,4 +131,30 @@
 
 .btn-cancel:active {
   transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .modal-content {
+    width: 100%;
+    padding: 24px 20px;
+    border-radius: 14px;
+  }
+
+  .modal-content h2 {
+    font-size: 1.4rem;
+    margin-bottom: 22px;
+  }
+
+  .form-buttons {
+    position: sticky;
+    bottom: -24px;
+    padding: 12px 0 24px;
+    background: rgba(30, 41, 59, 0.98);
+  }
+
+  .btn-submit,
+  .btn-cancel {
+    min-height: 48px;
+    padding: 12px 14px;
+  }
 }

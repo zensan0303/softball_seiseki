@@ -133,11 +133,17 @@ export async function getAllMatches(): Promise<Match[]> {
 
     request.onerror = () => reject(request.error)
     request.onsuccess = () => {
-      const matches = request.result.map((match: any) => ({
-        ...match,
-        stats: new Map(Object.entries(match.stats || {})),
-      }))
-      resolve(matches as Match[])
+      const matches = (request.result as unknown[]).map((value) => {
+        const match = value as Record<string, unknown>
+        const serializedStats = typeof match.stats === 'object' && match.stats !== null
+          ? match.stats as Record<string, unknown>
+          : {}
+        return {
+          ...match,
+          stats: new Map(Object.entries(serializedStats)),
+        } as unknown as Match
+      })
+      resolve(matches)
     }
   })
 }

@@ -80,25 +80,25 @@ export function watchMembers(
 // --- 試合関連の操作 ---
 
 // undefined値を再帰的に除去（Firestoreはundefinedを受け付けないため）
-function removeUndefined(obj: any): any {
-  if (Array.isArray(obj)) {
-    return obj.map(removeUndefined)
+function removeUndefined(value: unknown): unknown {
+  if (Array.isArray(value)) {
+    return value.map(removeUndefined)
   }
-  if (obj !== null && typeof obj === 'object') {
-    const result: any = {}
-    for (const key of Object.keys(obj)) {
-      if (obj[key] !== undefined) {
-        result[key] = removeUndefined(obj[key])
+  if (value !== null && typeof value === 'object') {
+    const result: Record<string, unknown> = {}
+    for (const [key, child] of Object.entries(value)) {
+      if (child !== undefined) {
+        result[key] = removeUndefined(child)
       }
     }
     return result
   }
-  return obj
+  return value
 }
 
 // MapをJSON形式に変換（Firestore保存用）
-function serializeMatch(match: Match): any {
-  const statsObject: Record<string, any> = {}
+function serializeMatch(match: Match): Record<string, unknown> {
+  const statsObject: Record<string, unknown> = {}
   match.stats.forEach((value, key) => {
     statsObject[key] = removeUndefined(value)
   })
@@ -106,22 +106,22 @@ function serializeMatch(match: Match): any {
     ...match,
     members: match.members.map(m => removeUndefined(m)),
     stats: statsObject,
-  })
+  }) as Record<string, unknown>
 }
 
 // JSON形式からMapに変換（Firestore取得用）
-function deserializeMatch(data: any): Match {
+function deserializeMatch(data: Record<string, unknown>): Match {
   const stats = new Map<string, PlayerStats>()
-  if (data.stats) {
-    Object.entries(data.stats).forEach(([key, value]) => {
+  if (typeof data.stats === 'object' && data.stats !== null) {
+    Object.entries(data.stats as Record<string, unknown>).forEach(([key, value]) => {
       stats.set(key, value as PlayerStats)
     })
   }
   return {
     ...data,
-    members: Array.isArray(data.members) ? data.members : [],
+    members: Array.isArray(data.members) ? data.members as Member[] : [],
     stats,
-  }
+  } as unknown as Match
 }
 
 // すべての試合を取得

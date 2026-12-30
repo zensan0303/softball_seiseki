@@ -691,6 +691,79 @@
   color: #999999;
 }
 
+@media (hover: none) {
+  .calendar-day:hover,
+  .calendar-header button:hover,
+  .add-match-btn:hover,
+  .tab-btn:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .calendar-container {
+    padding: 12px 8px calc(24px + env(safe-area-inset-bottom));
+  }
+
+  .app-header {
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .app-header h1 {
+    font-size: 1.7rem;
+    margin: 4px 0 14px;
+    text-align: left;
+  }
+
+  .view-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .tab-btn {
+    min-height: 44px;
+    padding: 8px 3px;
+    font-size: 0.78rem;
+    border-width: 1px;
+  }
+
+  .calendar-header {
+    margin: 12px 0;
+    padding: 10px 8px;
+    gap: 8px;
+    border-radius: 12px;
+  }
+
+  .calendar-header h2 {
+    font-size: 1.1rem;
+    margin: 0;
+  }
+
+  .calendar-header button,
+  .add-match-btn,
+  .stats-nav button {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+
+  .add-match-btn {
+    width: 100%;
+    margin: 12px 0;
+  }
+
+  .calendar-day {
+    min-height: 74px;
+  }
+
+  .match-badge {
+    min-height: 32px;
+    justify-content: center;
+  }
+}
+
 @media (max-width: 768px) {
   .stats-view {
     padding: 16px 10px;
