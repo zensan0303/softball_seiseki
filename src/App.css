@@ -85,7 +85,7 @@
     justify-content: stretch;
   }
 
-  .admin-status {
+  .admin-bar .admin-status {
     width: 100%;
     justify-content: space-between;
     gap: 10px;
@@ -97,13 +97,13 @@
     min-height: 44px;
   }
 
-  .admin-badge {
+  .admin-bar .admin-badge {
     padding: 10px 14px;
     font-size: 0.8rem;
   }
 
-  .logout-button,
-  .login-trigger-button {
+  .admin-bar .logout-button,
+  .admin-bar .login-trigger-button {
     padding: 8px 14px;
   }
 }
