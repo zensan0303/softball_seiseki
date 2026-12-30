@@ -23,7 +23,7 @@ export default function MatchModal({ isOpen, onSubmit, onClose }: MatchModalProp
   if (!isOpen) return null
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
+    <div className="match-modal-overlay" onClick={onClose}>
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         <h2>試合を追加</h2>
         <form onSubmit={handleSubmit}>

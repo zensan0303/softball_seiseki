@@ -79,6 +79,10 @@
   gap: 8px;
 }
 
+.opponent-name-text {
+  min-width: 0;
+}
+
 .opponent-edit-btn {
   background: none;
   border: none;
@@ -248,11 +252,15 @@
   }
 
   .match-date,
-  .opponent-name {
+  .opponent-name-text {
     max-width: 42vw;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .opponent-edit-btn {
+    flex-shrink: 0;
   }
 
   .header-buttons {

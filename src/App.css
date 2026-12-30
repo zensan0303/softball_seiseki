@@ -80,34 +80,6 @@
   z-index: 10;
 }
 
-@media (max-width: 600px) {
-  .admin-bar {
-    justify-content: stretch;
-  }
-
-  .admin-bar .admin-status {
-    width: 100%;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .admin-badge,
-  .logout-button,
-  .login-trigger-button {
-    min-height: 44px;
-  }
-
-  .admin-bar .admin-badge {
-    padding: 10px 14px;
-    font-size: 0.8rem;
-  }
-
-  .admin-bar .logout-button,
-  .admin-bar .login-trigger-button {
-    padding: 8px 14px;
-  }
-}
-
 @keyframes sportFlow {
   0%, 100% {
     background-position: 0 0, 30px 30px, 0% 0;
@@ -185,5 +157,33 @@
   box-shadow: 0 4px 12px rgba(168, 85, 247, 0.4);
   background: #ffffff;
   border-color: #a855f7;
+}
+
+@media (max-width: 600px) {
+  .admin-bar {
+    justify-content: stretch;
+  }
+
+  .admin-status {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .admin-badge,
+  .logout-button,
+  .login-trigger-button {
+    min-height: 44px;
+  }
+
+  .admin-badge {
+    padding: 10px 14px;
+    font-size: 0.8rem;
+  }
+
+  .logout-button,
+  .login-trigger-button {
+    padding: 8px 14px;
+  }
 }
 

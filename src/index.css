@@ -60,7 +60,6 @@ input, textarea, select {
   padding: 10px 14px;
   border-radius: 8px;
   font-size: 1rem;
-  min-height: 44px;
   -webkit-appearance: none;
   transition: all 0.3s ease;
 }

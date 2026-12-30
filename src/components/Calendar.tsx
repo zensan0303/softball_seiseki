@@ -556,8 +556,10 @@ export default function Calendar({ globalMembers, onAddMember, onRemoveMember, o
           <button 
             className={`tab-btn ${viewMode === 'calendar' ? 'active' : ''}`}
             onClick={() => setViewMode('calendar')}
+            aria-label="カレンダー"
+            title="カレンダー"
           >
-            📅 カレンダー
+            📅
           </button>
           <button 
             className={`tab-btn ${viewMode === 'monthly' ? 'active' : ''}`}
