@@ -366,7 +366,7 @@ export default function Calendar({ globalMembers, onAddMember, onRemoveMember, o
         <div className="stats-header">
           {type === 'monthly' && <h3>{currentDate.getFullYear()}年 {currentDate.getMonth() + 1}月</h3>}
           {type === 'yearly' && <h3>{fiscalYear}年度</h3>}
-          {type === 'all' && <h3>全試合</h3>}
+          {type === 'all' && <h3>通年</h3>}
           <p>試合数: {matchList.length}</p>
           <p>規定打席: {rankings.requiredPlateAppearances}打席</p>
         </div>
@@ -557,7 +557,7 @@ export default function Calendar({ globalMembers, onAddMember, onRemoveMember, o
             className={`tab-btn ${viewMode === 'calendar' ? 'active' : ''}`}
             onClick={() => setViewMode('calendar')}
           >
-            カレンダー
+            📅 カレンダー
           </button>
           <button 
             className={`tab-btn ${viewMode === 'monthly' ? 'active' : ''}`}
@@ -575,7 +575,7 @@ export default function Calendar({ globalMembers, onAddMember, onRemoveMember, o
             className={`tab-btn ${viewMode === 'all' ? 'active' : ''}`}
             onClick={() => setViewMode('all')}
           >
-            全試合
+            通年
           </button>
         </div>
       </div>
