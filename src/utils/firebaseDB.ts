@@ -80,6 +80,8 @@ export function watchMembers(
 // --- 試合関連の操作 ---
 
 // undefined値を再帰的に除去（Firestoreはundefinedを受け付けないため）
+function removeUndefined(value: Member): Record<string, unknown>
+function removeUndefined(value: unknown): unknown
 function removeUndefined(value: unknown): unknown {
   if (Array.isArray(value)) {
     return value.map(removeUndefined)
